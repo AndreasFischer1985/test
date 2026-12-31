@@ -27,8 +27,7 @@
       <label class="btn" id="uploadBtn"><input type="file" id="file" accept="audio/*,video/*">Upload</label>
       <label class="field">Language <select id="lang"></select></label>
     </div>
-    <div class="bar examples" id="examples"></div>
-
+    <div class="bar examples" id="examples" hidden></div>
     <div class="bar player" id="player" hidden>
       <audio id="audio" controls preload="metadata"></audio>
       <button class="btn" id="goBtn" disabled>Transcribe again</button>
@@ -54,7 +53,6 @@
 
   <footer>
     <span>Each language downloads once, 30 to 40 MB · <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">Source (GPL-3.0)</a></span>
-    <a href="https://x.com/realmrfakename" target="_blank" rel="noopener">x.com/realmrfakename</a>
   </footer>
 </main>
 <script src="models.js"></script>
