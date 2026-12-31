@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyASR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <h1>TinyASR</h1>
+      <p class="links"><a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a></p>
+    </div>
+    <p class="sub">Live speech to text in over 70 languages, running entirely in your browser. Your audio never leaves your device.</p>
+  </header>
+
+  <section class="panel">
+    <div class="bar statusbar">
+      <div class="status busy" id="status" role="status"><span class="dot"></span><span id="statusText">Starting…</span></div>
+    </div>
+    <div class="progress" id="progress" hidden><div id="progressFill"></div></div>
+
+    <div class="bar inputs">
+      <button class="btn primary" id="recBtn" disabled><span id="recLabel">Record</span></button>
+      <label class="btn" id="uploadBtn"><input type="file" id="file" accept="audio/*,video/*">Upload</label>
+      <label class="field">Language <select id="lang"></select></label>
+    </div>
+    <div class="bar examples" id="examples"></div>
+
+    <div class="bar player" id="player" hidden>
+      <audio id="audio" controls preload="metadata"></audio>
+      <button class="btn" id="goBtn" disabled>Transcribe again</button>
+    </div>
+    <div class="clipname" id="clipName" hidden></div>
+  </section>
+
+  <section class="panel out">
+    <div class="bar">
+      <div class="seg small" id="views">
+        <button data-view="text" class="on">Transcript</button>
+        <button data-view="words">Word timestamps</button>
+      </div>
+      <div class="tools">
+        <button class="btn ghost" id="copyBtn" disabled>Copy</button>
+        <button class="btn ghost" id="srtBtn" disabled>Subtitles (.srt)</button>
+      </div>
+    </div>
+    <div id="transcript" class="transcript empty" dir="auto"></div>
+    <div id="wordlist" class="wordlist" hidden></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <footer>
+    <span>Each language downloads once, 30 to 40 MB · <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">Source (GPL-3.0)</a></span>
+    <a href="https://x.com/realmrfakename" target="_blank" rel="noopener">x.com/realmrfakename</a>
+  </footer>
+</main>
+<script src="models.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
