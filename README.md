@@ -25,7 +25,7 @@ and automatic language detection.
 - Recording shows text while you speak. Files use the more accurate full-context mode.
 - Automatic detection can confuse close or less common languages. If it guesses wrong, pick the language yourself.
 
-The files in `wasm/` are the unmodified builds from the authors' library,
+The files in `wasm/` are the unmodified builds from the dkaraush's library,
 [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b) (GPL-3.0),
 where the full source is available. This Space is under the same license, see `LICENSE`.
 
