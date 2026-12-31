@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const statusEl = $("status"), statusText = $("statusText"), progress = $("progress"), fill = $("progressFill");
 const audioEl = $("audio"), goBtn = $("goBtn"), recBtn = $("recBtn"), langEl = $("lang");
 const transcriptEl = $("transcript"), wordlistEl = $("wordlist"), statsEl = $("stats"), clipName = $("clipName");
-
+const mark = () => {};
 const HINT = "Record, upload a file (or drop one here).";
 
 let ready = false, job = 0, running = false, rec = null;
