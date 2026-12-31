@@ -3,11 +3,7 @@ const statusEl = $("status"), statusText = $("statusText"), progress = $("progre
 const audioEl = $("audio"), goBtn = $("goBtn"), recBtn = $("recBtn"), langEl = $("lang");
 const transcriptEl = $("transcript"), wordlistEl = $("wordlist"), statsEl = $("stats"), clipName = $("clipName");
 
-const HINT = "Record, upload a file (or drop one here), or pick an example.";
-const EXAMPLES = [
-  ["English", "jfk.flac"], ["Spanish", "es.flac"], ["Russian", "ru.flac"],
-  ["Arabic", "ar.flac"], ["Hindi", "hi.flac"], ["Japanese", "ja.flac"],
-];
+const HINT = "Record, upload a file (or drop one here).";
 
 let ready = false, job = 0, running = false, rec = null;
 let pcm = null, queued = null;                // audio on screen; what to run once the engine is up
@@ -283,24 +279,17 @@ audioEl.addEventListener("play", () => requestAnimationFrame(follow));
 audioEl.addEventListener("seeked", follow);
 
 // ---------------------------------------------------------------- controls
-langEl.append(new Option("Default (German)", "de"),
-              new Option("Detect automatically", "auto"),
-  ...Object.values(LANGS).sort((a, b) => a.name.localeCompare(b.name)).map((l) => new Option(l.own ? `${l.name} · ${l.own}` : l.name, l.code)));
+langEl.append(
+  new Option("Detect automatically", "auto"),
+  ...Object.values(LANGS)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((l) => new Option(l.own ? `${l.name} · ${l.own}` : l.name, l.code))
+);
 langEl.addEventListener("change", () => { if (pcm && ready && !rec) run(); });
 recBtn.addEventListener("click", () => rec ? stopRecording() : startRecording());
 goBtn.addEventListener("click", run);
 $("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) { mark(null); setAudio(f, f.name); } e.target.value = ""; });
-const mark = (b) => document.querySelectorAll("#examples .chip").forEach((x) => x.classList.toggle("on", x === b));
-for (const [label, file] of EXAMPLES) {
-  const b = document.createElement("button");
-  b.className = "chip"; b.textContent = label;
-  b.addEventListener("click", async () => {
-    mark(b); langEl.value = "auto";
-    try { const r = await fetch("examples/" + file); if (!r.ok) throw 0; const blob = await r.blob(); if (b.classList.contains("on")) setAudio(blob, label); }
-    catch { setStatus("The example could not be loaded.", "err"); }
-  });
-  $("examples").append(b);
-}
+
 let depth = 0;
 addEventListener("dragenter", (e) => { e.preventDefault(); depth++; document.body.classList.add("drag"); });
 addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; document.body.classList.remove("drag"); } });
