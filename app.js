@@ -200,7 +200,7 @@ function closeMic(m) { m?.stream.getTracks().forEach((t) => t.stop()); m?.ctx.cl
 
 async function startRecording() {
   if (!navigator.mediaDevices?.getUserMedia) return setStatus("This browser gives the page no microphone.", "err");
-  opening++; queued = null; audioEl.pause(); mark(null);
+  opening++; queued = null; audioEl.pause(); 
   pcm = null; $("player").hidden = clipName.hidden = true;
   begin();
   const r = rec = { job, chunks: [], mic: null, heard: 0, peak: 0, raw: true, timer: 0 };
@@ -288,7 +288,7 @@ langEl.append(
 langEl.addEventListener("change", () => { if (pcm && ready && !rec) run(); });
 recBtn.addEventListener("click", () => rec ? stopRecording() : startRecording());
 goBtn.addEventListener("click", run);
-$("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) { mark(null); setAudio(f, f.name); } e.target.value = ""; });
+$("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) { masetAudio(f, f.name); } e.target.value = ""; });
 langEl.value = "de";
 const deOpt = [...langEl.options].find((o) => /german|deutsch/i.test(o.textContent));
 if (deOpt) langEl.value = deOpt.value;
@@ -298,7 +298,7 @@ addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; document.bo
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => {
   e.preventDefault(); depth = 0; document.body.classList.remove("drag");
-  const f = e.dataTransfer.files[0]; if (f) { mark(null); setAudio(f, f.name); }
+  const f = e.dataTransfer.files[0]; if (f) { setAudio(f, f.name); }
 });
 document.querySelectorAll("#views button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("#views button").forEach((x) => x.classList.toggle("on", x === b));
