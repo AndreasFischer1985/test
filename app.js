@@ -283,7 +283,8 @@ audioEl.addEventListener("play", () => requestAnimationFrame(follow));
 audioEl.addEventListener("seeked", follow);
 
 // ---------------------------------------------------------------- controls
-langEl.append(new Option("Detect automatically", "auto"),
+langEl.append(new Option("Default (German)", "de"),
+              new Option("Detect automatically", "auto"),
   ...Object.values(LANGS).sort((a, b) => a.name.localeCompare(b.name)).map((l) => new Option(l.own ? `${l.name} · ${l.own}` : l.name, l.code)));
 langEl.addEventListener("change", () => { if (pcm && ready && !rec) run(); });
 recBtn.addEventListener("click", () => rec ? stopRecording() : startRecording());
