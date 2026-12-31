@@ -290,6 +290,8 @@ recBtn.addEventListener("click", () => rec ? stopRecording() : startRecording())
 goBtn.addEventListener("click", run);
 $("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) { mark(null); setAudio(f, f.name); } e.target.value = ""; });
 langEl.value = "de";
+const deOpt = [...langEl.options].find((o) => /german|deutsch/i.test(o.textContent));
+if (deOpt) langEl.value = deOpt.value;
 let depth = 0;
 addEventListener("dragenter", (e) => { e.preventDefault(); depth++; document.body.classList.add("drag"); });
 addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; document.body.classList.remove("drag"); } });
